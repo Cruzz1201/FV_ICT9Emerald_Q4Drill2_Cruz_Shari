@@ -10,25 +10,63 @@
 
     <style>
         body{
-            background-image: url(https://media.tenor.com/kIMV26cE6DMAAAAM/heat-wave-heat.gif);
+            background-image: url(https://i.pinimg.com/originals/6a/d2/ee/6ad2ee191d434a996766b500a1eb197e.gif);
             background-size: cover;
             background-repeat: no-repeat;
-            font-family: 'Gills Sans'
-          
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: 100px;
+            margin-bottom: 100px;
         }
     </style>
 
 </head>
 
 <body>
-    <h1>Heat Index Checker</h1>
 
-    <button class="btn btn-warning" onclick="heatChecker()">Check</button>
+    <div class="container" style="background-color: rgba(255, 255, 255, 0.767); text-align: left; height: auto; border-radius: 15px;">
+     <br>
+
+      <h1 style="color: rgb(239, 131, 43);">HEAT INDEX CHECKER</h1>
+
+        <p style="color: rgb(168, 88, 23);">What to do:</p>
+
+        <details class="ontoggle"  style="text-align: left">
+            <summary>Click here!</summary>
+                 <p id="instructions"></p>
+        </details>
+
+        <br>
+
+        <div class="row">
+            <div class="col">
+            <label for="fname"><b>Degree in °C: </b></label>
+            <br>
+                <input id="degree" name="degree" type="text" placeholder="Input degree value here..." class="form-control" style="width: 250px;" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+            <label for="fname"><b>Humidity in %: </b></label>
+            <br>
+                <input id="humidity" name="humidity" type="text" placeholder="Input humidity value here..." class="form-control" style="width: 250px;" required>
+            </div>
+        </div>
+
+        <br>
+
+        <button class="btn btn-warning" onclick="heatChecker()">Check</button>
+
+        <br> 
+    </div>
 
 
     <script>
+
+        document.getElementById("instructions").innerHTML = "Input the temperature (°C) and humidity (%), then click the button to check the heat index and its status!";
+
         function heatChecker(){
-            var temp = "1st"
+            var temp = "temperature"
             
             var message = "";
 
