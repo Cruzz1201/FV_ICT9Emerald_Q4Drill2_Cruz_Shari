@@ -23,10 +23,10 @@
 
 <body>
 
-    <div class="container" style="background-color: rgba(255, 255, 255, 0.767); text-align: left; height: auto; border-radius: 15px;">
+    <div class="container" style="background-color: rgba(255, 255, 255, 0.767); text-align: left; height: auto; border-radius: 15px; width: 500px; height: 400px;">
      <br>
 
-      <h1 style="color: rgb(239, 131, 43);">HEAT INDEX CHECKER</h1>
+      <h1 style="color: rgb(239, 131, 43); text-align: center;">HEAT INDEX CHECKER</h1>
 
         <p style="color: rgb(168, 88, 23);">What to do:</p>
 
@@ -35,13 +35,12 @@
                  <p id="instructions"></p>
         </details>
 
-        <br>
 
         <div class="row">
             <div class="col">
             <label for="fname"><b>Degree in °C: </b></label>
             <br>
-                <input id="degree" name="degree" type="text" placeholder="Input degree value here..." class="form-control" style="width: 250px;" required>
+                <input id="temperature" name="temp" type="number" placeholder="Input degree value here..." class="form-control" style="width: 400px;" required>
             </div>
         </div>
 
@@ -49,24 +48,23 @@
             <div class="col">
             <label for="fname"><b>Humidity in %: </b></label>
             <br>
-                <input id="humidity" name="humidity" type="text" placeholder="Input humidity value here..." class="form-control" style="width: 250px;" required>
+                <input id="humidity" name="humidity" type="number" placeholder="Input humidity value here..." class="form-control" style="width: 400px;" required>
             </div>
         </div>
 
         <br>
 
-        <button class="btn btn-warning" onclick="heatChecker()">Check</button>
+        <button class="btn btn-warning"  onclick="heatChecker()">Check</button>
 
-        <br> 
     </div>
-
 
     <script>
 
         document.getElementById("instructions").innerHTML = "Input the temperature (°C) and humidity (%), then click the button to check the heat index and its status!";
 
         function heatChecker(){
-            var temp = "temperature"
+            var temp = document.getElementById("temperature").innerHTML
+            var humidity = document.getElementById("humidity").innerHTML
             
             var message = "";
 
@@ -76,15 +74,15 @@
                     message = "Status: Comfortable/Cool";
                     break;
 
-                case ((temp >= 28 ) && (temp <= 32)):
+                case (temp >= 28 && temp <= 32):
                     message = "Status: Warm";
                     break;
 
-                case ((temp >= 33 ) && (temp <= 37)):
+                case (temp >= 33  && temp <= 37):
                     message = "Status: Hot";
                     break;
 
-                case ((temp >= 38 ) && (temp <= 41)):
+                case (temp >= 38 ) && (temp <= 41):
                     message = "Status: Very Hot!";
                     break;
 
