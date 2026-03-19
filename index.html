@@ -23,18 +23,16 @@
 
 <body>
 
-    <div class="container" style="background-color: rgba(255, 255, 255, 0.767); text-align: left; height: auto; border-radius: 15px; width: 500px; height: 400px;">
+    <div class="container" style="background-color: rgba(255, 255, 255, 0.767); text-align: left; height: auto; border-radius: 15px; width: 505px; height: 410px;">
      <br>
 
       <h1 style="color: rgb(239, 131, 43); text-align: center;">HEAT INDEX CHECKER</h1>
-
-        <p style="color: rgb(168, 88, 23);">What to do:</p>
+        <p style="color: rgb(168, 88, 23);">Dont know what to do?</p>
 
         <details class="ontoggle"  style="text-align: left">
             <summary>Click here!</summary>
                  <p id="instructions"></p>
         </details>
-
 
         <div class="row">
             <div class="col">
@@ -43,6 +41,8 @@
                 <input id="temp" type="number" placeholder="Input degree value here..." class="form-control" style="width: 400px;" required>
             </div>
         </div>
+
+        <br>
 
         <div class="row">
              <div class="col">
@@ -60,7 +60,7 @@
 
     <script>
 
-        document.getElementById("instructions").innerHTML = "Input the temperature (°C) and humidity (%), then click the button to check the heat index and its status!";
+        document.getElementById("instructions").innerHTML = "Input the temperature and humidity value then, click the button.";
 
         function heatChecker(){
             var temperature = Number(document.getElementById("temp").value)
@@ -73,30 +73,30 @@
             switch(true){
 
                 case (heatIndex <= 27):
-                    message = "Status: Comfortable/Cool";
+                    message = "Status: Comfortable/Cool 😌";
                     break;
 
-                case (heatIndex >= 28):
-                    message = "Status: Warm";
+                case (heatIndex <= 32):
+                    message = "Status: Warm 🙂";
                     break;
 
-                case (heatIndex >= 33):
-                    message = "Status: Hot";
+                case (heatIndex <= 37):
+                    message = "Status: Hot 🥲";
                     break;
 
-                case (heatIndex >=38):
-                    message = "Status: Very Hot!";
+                case (heatIndex <=41):
+                    message = "Status: Very Hot! 😣";
                     break;
 
                 case (heatIndex >= 42):
-                    message = "Status: Dangerously Hot!!";
+                    message = "Status: Dangerously Hot!! 🫠";
                     break;    
 
                 default:
                     message = "Couldn't determine."
 
             }
-            alert("Heat Index: " + heatIndex + "\n" + message);
+            alert("Heat Index: " + heatIndex + "°C\n" + message); //pop-upss!
         }
     </script>
 
