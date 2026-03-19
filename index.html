@@ -38,17 +38,17 @@
 
         <div class="row">
             <div class="col">
-            <label for="fname"><b>Degree in °C: </b></label>
-            <br>
-                <input id="temperature" name="temp" type="number" placeholder="Input degree value here..." class="form-control" style="width: 400px;" required>
+                <label for="temp"><b>Degree in °C: </b></label>
+                <br>
+                <input id="temp" type="number" placeholder="Input degree value here..." class="form-control" style="width: 400px;" required>
             </div>
         </div>
 
         <div class="row">
-            <div class="col">
-            <label for="fname"><b>Humidity in %: </b></label>
-            <br>
-                <input id="humidity" name="humidity" type="number" placeholder="Input humidity value here..." class="form-control" style="width: 400px;" required>
+             <div class="col">
+                <label for="humi"><b>Humidity in %: </b></label>
+                 <br>
+                <input id="humi" type="number" placeholder="Input humidity value here..." class="form-control" style="width: 400px;" required>
             </div>
         </div>
 
@@ -63,38 +63,40 @@
         document.getElementById("instructions").innerHTML = "Input the temperature (°C) and humidity (%), then click the button to check the heat index and its status!";
 
         function heatChecker(){
-            var temp = document.getElementById("temperature").innerHTML
-            var humidity = document.getElementById("humidity").innerHTML
+            var temperature = Number(document.getElementById("temp").value)
+            var humidity = Number(document.getElementById("humi").value)
+
+            var heatIndex = temperature + (0.33 * humidity) - 4;
             
             var message = "";
 
             switch(true){
 
-                case (temp <= 27):
+                case (heatIndex <= 27):
                     message = "Status: Comfortable/Cool";
                     break;
 
-                case (temp >= 28 && temp <= 32):
+                case (heatIndex >= 28):
                     message = "Status: Warm";
                     break;
 
-                case (temp >= 33  && temp <= 37):
+                case (heatIndex >= 33):
                     message = "Status: Hot";
                     break;
 
-                case (temp >= 38 ) && (temp <= 41):
+                case (heatIndex >=38):
                     message = "Status: Very Hot!";
                     break;
 
-                case (temp >= 42):
-                    message = "Status: Extremely Hot!!";
+                case (heatIndex >= 42):
+                    message = "Status: Dangerously Hot!!";
                     break;    
 
                 default:
                     message = "Couldn't determine."
 
             }
-            alert(message)
+            alert("Heat Index: " + heatIndex + "\n" + message);
         }
     </script>
 
